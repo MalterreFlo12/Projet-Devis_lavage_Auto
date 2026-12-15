@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autoluxe</title>
+  <link rel="icon" href="Back/illustrations/autoluxe-symbole.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Barre de navigation ===== -->
+<header class="navbar">
+    <nav class="navbar__inner" aria-label="Navigation principale">
+
+        <a href="index.html" class="logo">
+            <img src="Back/illustrations/autoluxe-symbole.png" alt="">
+            <span class="logo__nom">Auto<span>luxe</span></span>
+        </a>
+
+        <!-- Menu burger (mobile) -->
+        <input type="checkbox" id="burger-toggle" class="burger-toggle" aria-label="Ouvrir le menu">
+        <label for="burger-toggle" class="burger" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </label>
+
+        <ul class="navbar__links">
+            <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+            <li><a href="/Front/prestations.php">Prestations</a></li>
+            <li><a href="/Front/produits.php">Produits</a></li>
+            <li><a href="/Front/devis.php">Faire un devis</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+
+    <section class="intro">
+      <h1>Autoluxe, le soin complet pour votre voiture</h1>
+      <p>
+        Chez Autoluxe, nous prenons soin de votre véhicule, à l'extérieur comme à l'intérieur.
+        Nos <strong>prestations</strong> couvrent le lavage extérieur, le lavage intérieur ou la formule complète,
+        ainsi que le traitement céramique et le lustrage intégral pour une protection et une brillance durables.
+        Elles se font sur rendez-vous.
+      </p>
+      <p>
+        Vous préférez laver votre voiture vous-même ? Nos <strong>produits</strong> sont faits pour ça :
+        des coffrets de lavage (normal, prémium ou exclusif) et des produits à l'unité, comme le savon ultra moussant,
+        le pulvérisateur lustrant déperlant ou la cire lustrante.
+        Ils sont disponibles en magasin, sous réserve de stock, sans livraison.
+      </p>
+    </section>
+    <div class="carte_position">
+        <article class="carte">
+    
+            <div class="carte__media">
+                <!-- Remplacez le chemin par votre vidéo -->
+                <video autoplay muted loop playsinline poster="">
+                    <source src="Back/vidéos/illustration_lv_inte.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="carte__trait"></div>
+            
+            <div class="carte__texte">
+                <h3>Nos prestations</h3>
+                <p>Lavage extérieur, intérieur, traitement céramique ou lustrage intégral : redonnez de l'éclat à votre véhicule, sur rendez-vous.</p><br>
+                <a href="/Front/prestations.php" class="bouton">Voir les préstations</a>
+            </div>
+            
+        </article>
+        <article class="carte">
+    
+            <div class="carte__media">
+                <!-- Remplacez le chemin par votre vidéo -->
+                <video autoplay muted loop playsinline poster="">
+                    <source src="Back/vidéos/produits_V.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="carte__trait"></div>
+            
+            <div class="carte__texte">
+                <h3>Nos produits</h3>
+                <p>Coffrets de lavage, savon ultra moussant, pulvérisateur lustrant déperlant ou cire lustrante : retrouvez en magasin tout le nécessaire pour entretenir votre véhicule vous-même.</p><br>
+                <a href="/Front/produits.php" class="bouton">Voir les produits</a>
+            </div>
+            
+        </article>
+    </div>
+  </main>
+
+</body>
+</html>

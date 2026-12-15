@@ -1,0 +1,251 @@
+/* ============================================================
+   Autoluxe : feuille de style
+   Couleurs de la charte graphique
+   ============================================================ */
+:root {
+  --nuit: #0B2545;
+  --azur: #0C7BC0;
+  --eau: #17B4E8;
+  --ecume: #E9F6FC;
+  --citron: #FFC933;
+  --gris: #6B7A8F;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #F4F8FB;
+  color: var(--nuit);
+}
+
+/* ---------- Barre de navigation ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nuit);
+  box-shadow: 0 6px 20px -10px rgba(11, 37, 69, .6);
+}
+
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo,
+.logo:hover,
+.logo:visited,
+.logo:active {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+}
+ 
+.logo img {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+ 
+.logo__nom {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: #fff;
+  text-decoration: none;
+}
+ 
+.logo__nom span { color: var(--eau); }   /* "luxe" en bleu eau, comme le logo */
+ 
+.navbar__links {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+ 
+.navbar__links a {
+  display: block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #BFE3F5;
+  font-weight: 600;
+  transition: background .2s, color .2s;
+}
+ 
+.navbar__links a:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+ 
+/* Lien de la page courante */
+.navbar__links a.active {
+  background: var(--citron);
+  color: var(--nuit);
+}
+ 
+/* Bouton burger (mobile) */
+.burger-toggle { display: none; }
+ 
+.burger {
+  display: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+ 
+.burger span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff;
+  transition: transform .25s, opacity .25s;
+}
+ 
+@media (max-width: 900px) {
+  .burger { display: flex; }
+ 
+  .navbar__links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 24px 20px;
+    background: var(--nuit);
+    display: none;
+  }
+ 
+  .navbar__links a { padding: 14px 16px; }
+ 
+  .burger-toggle:checked ~ .navbar__links { display: flex; }
+ 
+  .burger-toggle:checked + .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .burger-toggle:checked + .burger span:nth-child(2) { opacity: 0; }
+  .burger-toggle:checked + .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+/* ---------- Contenu de la page ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.intro {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.intro h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  color: var(--gris);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.intro strong { color: var(--nuit); }
+
+/* ---------- Carte avec vidéo ---------- */
+.carte_position{
+    display: flex;
+    gap: 15%;
+}
+.carte {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -20px rgba(11, 37, 69, .45);
+    margin-bottom: 5%;
+  }
+ 
+  /* Zone vidéo : le bas est coupé en diagonale */
+  .carte__media {
+    position: relative;
+    height: 300px;
+    background: var(--nuit); /* simple fond sombre, visible seulement le temps que la vidéo charge */
+    /* diagonale : le coin bas-gauche descend plus bas que le coin bas-droit */
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+  }
+ 
+  .carte__media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+ 
+  /* Filet citron le long de la diagonale */
+  .carte__trait {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 300px;
+    pointer-events: none;
+    background: var(--citron);
+    clip-path: polygon(0 calc(100% - 6px), 100% calc(78% - 6px), 100% 78%, 0 100%);
+  }
+
+  .img_carte{
+    overflow: hidden;
+    max-width: 100%;
+  }
+ 
+  /* Zone de texte (fond blanc de la carte), sous le point le plus bas de la diagonale */
+  .carte__texte {
+    position: relative;
+    padding: 18px 28px 28px;
+  }
+ 
+  .carte__texte h3 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    color: var(--nuit);
+    margin-bottom: 10px;
+  }
+ 
+  .carte__texte p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--gris);
+  }
+
+.bouton {
+  display: inline-block;
+  background: var(--citron);
+  color: var(--nuit);
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform .2s;
+}
+
+.bouton:hover { transform: translateY(-2px); }
+

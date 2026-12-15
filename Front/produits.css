@@ -1,0 +1,101 @@
+/* ============================================================
+   Autoluxe : page produits
+   À charger APRÈS ../style.css
+   ============================================================ */
+
+/* ---------- Ligne de 3 cartes ---------- */
+.carte_position {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 cartes de même largeur */
+  gap: 28px;
+}
+
+/* ---------- Une carte ---------- */
+.carte_produit {
+  position: relative;      /* nécessaire pour le filet citron (.carte__trait) */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -20px rgba(11, 37, 69, .45);
+}
+
+/* Zone du haut (diagonale) et filet : même hauteur, à changer aux deux endroits */
+.carte_produit .carte__media,
+.carte_produit .carte__trait {
+  height: 240px;
+}
+
+/* Image qui remplace le fond bleu : elle remplit toute la zone et suit la diagonale */
+.carte_produit .carte__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* l'image est recadrée sans être déformée */
+  display: block;
+}
+
+/* Texte : prend toute la place restante pour aligner le bas des cartes */
+.carte_produit .carte__texte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.carte_produit .carte__texte p {
+  margin-bottom: 20px;
+}
+
+.carte_produit .carte__texte br {
+  display: none;           /* le <br> n'est plus utile, la marge du <p> suffit */
+}
+
+/* ---------- Bas de carte : encadré prix + bouton ---------- */
+.carte_produit .carte__bas {
+  margin-top: auto;        /* toujours collé en bas de la carte */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;         /* passe à la ligne si la carte est étroite */
+  gap: 12px;
+}
+
+/* Encadré prix */
+.prix {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  background: var(--ecume);
+  border: 2px solid var(--eau);
+  border-radius: 14px;
+  line-height: 1.1;
+}
+
+.prix__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--azur);
+}
+
+.prix__montant {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: var(--nuit);
+  white-space: nowrap;     /* "12,00 €" ne se coupe jamais */
+}
+
+/* ---------- Petits écrans : une carte par ligne ---------- */
+@media (max-width: 800px) {
+  .carte_position {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+}

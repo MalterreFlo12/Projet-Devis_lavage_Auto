@@ -1,0 +1,197 @@
+/* ============================================================
+   Autoluxe : page devis
+   À charger APRÈS ../style.css (couleurs et .bouton)
+   ============================================================ */
+
+.devis {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.devis__intro { margin-bottom: 32px; max-width: 720px; }
+.devis__intro h1 { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+.devis__intro p  { color: var(--gris); line-height: 1.6; }
+
+/* Deux colonnes : champs à gauche, récapitulatif à droite */
+.devis__grille {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+.devis__champs { display: grid; gap: 24px; }
+
+/* ---------- Panneaux ---------- */
+.panneau {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 20px 40px -24px rgba(11, 37, 69, .4);
+}
+
+.panneau h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  margin-bottom: 20px;
+}
+
+.panneau h2 small { font-size: 14px; font-weight: 600; color: var(--gris); letter-spacing: 0; }
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ecume);
+  color: var(--azur);
+  font-size: 15px;
+}
+
+/* ---------- Champs ---------- */
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ label { font-size: 14px; font-weight: 600; }
+.champ label small { color: var(--gris); font-weight: 400; }
+
+.champ input,
+.champ textarea {
+  font: inherit;
+  color: var(--nuit);
+  padding: 12px 14px;
+  border: 2px solid #D6E4EE;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--azur);
+  box-shadow: 0 0 0 4px var(--ecume);
+}
+
+.champ textarea { resize: vertical; }
+.champ--date { margin-top: 20px; max-width: 280px; }
+
+/* ---------- Choix (prestations et produits) ---------- */
+.choix-liste { display: grid; gap: 12px; }
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px solid #D6E4EE;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.choix--produit { cursor: default; }
+.choix:hover { border-color: var(--eau); }
+.choix:has(input[type="checkbox"]:checked) { border-color: var(--azur); background: var(--ecume); }
+
+.choix input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--azur);
+  flex-shrink: 0;
+}
+
+.choix__corps { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.choix__nom   { font-weight: 700; }
+.choix__info  { font-size: 14px; color: var(--gris); }
+
+.choix__alerte {
+  font-size: 13px;
+  color: #7A5A00;
+  background: #FFF9E5;
+  border-left: 4px solid var(--citron);
+  padding: 4px 8px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.choix__prix { font-weight: 800; font-size: 18px; white-space: nowrap; }
+
+.qte { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.qte input {
+  width: 72px;
+  font: inherit;
+  padding: 8px 10px;
+  border: 2px solid #D6E4EE;
+  border-radius: 10px;
+  color: var(--nuit);
+}
+.qte input:focus { outline: none; border-color: var(--azur); box-shadow: 0 0 0 4px var(--ecume); }
+
+.aide { margin-top: 14px; font-size: 14px; color: var(--gris); }
+
+/* ---------- Récapitulatif ---------- */
+.recap {
+  position: sticky;
+  top: 96px;
+  background: var(--nuit);
+  color: #fff;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.recap h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
+
+.recap__lignes { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; min-height: 24px; }
+.recap__lignes li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #BFE3F5; }
+.recap__lignes li span:last-child { color: #fff; font-weight: 600; white-space: nowrap; }
+.recap__vide { color: #8FB3CC; font-size: 15px; }
+
+.recap__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+.recap__total strong { font-size: 30px; font-weight: 800; letter-spacing: -.5px; color: var(--citron); }
+
+.bouton--plein {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bouton--plein:disabled { opacity: .6; cursor: wait; }
+
+/* ---------- Messages ---------- */
+.message { padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; margin-top: 16px; }
+.message[hidden] { display: none; }
+.message--erreur    { background: #FDE8E8; color: #8A1C1C; border-left: 4px solid #D64545; }
+.message--attention { background: #FFF9E5; color: #7A5A00; border-left: 4px solid var(--citron); }
+.recap .message { margin: 0 0 16px; }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 900px) {
+  .devis__grille { grid-template-columns: 1fr; }
+  .recap { position: static; }
+}
+
+@media (max-width: 560px) {
+  .champs { grid-template-columns: 1fr; }
+  .panneau { padding: 22px; }
+  .devis__intro h1 { font-size: 32px; }
+  .choix--produit { flex-wrap: wrap; }
+}
